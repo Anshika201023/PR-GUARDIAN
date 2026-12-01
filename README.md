@@ -127,23 +127,6 @@ GITHUB_TOKEN_ENCRYPTION_KEY=generate-a-fernet-key
 FRONTEND_URL=http://localhost:5173
 ```
 
-Use your actual OAuth callback route/configuration when registering the GitHub OAuth application. Generate a Fernet-compatible key for `GITHUB_TOKEN_ENCRYPTION_KEY`; do not reuse the JWT `SECRET_KEY`.
-
-Install backend dependencies in a fresh virtual environment. **The `backend/requirements.txt` in the supplied project archive is empty**, so it must be populated with the project's Python dependencies before this command will install them:
-
-```bash
-cd backend
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-The backend source imports FastAPI, Uvicorn, SQLAlchemy, Pydantic/email validation, dotenv, JWT/password-hashing, cryptography, and requests packages. Confirm and pin compatible versions in `requirements.txt` as part of preparing the public repository.
-
 Start the backend from the `backend` directory:
 
 ```bash
@@ -187,88 +170,46 @@ The frontend currently uses `http://127.0.0.1:8000` as its API URL. If you deplo
 
 Only connect accounts and repositories you are authorized to access. Review the OAuth scopes and the GitHub permissions requested by the implementation before using this with sensitive or production repositories.
 
-## What should not be committed
+**OUTPUT:**
 
-Do not upload credentials, private user data, local databases, generated environments, or dependency installation folders.
+<img width="1917" height="965" alt="Screenshot 2026-12-01 220559" src="https://github.com/user-attachments/assets/fe281979-f492-4a24-98d9-76634094a325" />
 
-At minimum, exclude:
+<img width="1917" height="965" alt="Screenshot 2026-12-01 220625" src="https://github.com/user-attachments/assets/f7c800cf-eba1-428d-9602-e91267d78824" />
 
-- `backend/.env` and any other `.env` files.
-- `backend/pr_guardian.db` and SQLite sidecar files (`*.db`, `*.sqlite`, `*.sqlite3`, `*.db-wal`, `*.db-shm`).
-- `backend/venv/`, `backend/.venv/`, and any other virtual environment.
-- `backend/node_modules/` and `frontend/node_modules/`.
-- `__pycache__/`, `*.py[cod]`, build output, logs, and temporary files.
-- Local token, credential, private-key, certificate, and secret files.
-- Real repository source files or review exports that you do not own or have permission to publish.
+<img width="1917" height="972" alt="Screenshot 2026-12-01 220759" src="https://github.com/user-attachments/assets/2bed2b97-c1b2-4fc4-91b9-0968458c9a31" />
 
-A suggested root `.gitignore` is:
+<img width="1917" height="973" alt="Screenshot 2026-12-01 220819" src="https://github.com/user-attachments/assets/caa09e3e-4d1b-4fd7-b139-d657c4f8940b" />
 
-```gitignore
-# Secrets and environment files
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-*credentials*
-*secret*
+<img width="1915" height="967" alt="Screenshot 2026-12-01 220850" src="https://github.com/user-attachments/assets/5c5ae3dd-57af-4e7d-a04d-c3c9a9a0a06e" />
 
-# Local databases and data
-*.db
-*.sqlite
-*.sqlite3
-*.db-wal
-*.db-shm
+<img width="1916" height="970" alt="Screenshot 2026-12-01 220914" src="https://github.com/user-attachments/assets/a2cc3251-779d-49f6-8fed-9cb8422190c2" />
 
-# Python
-venv/
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
+<img width="1917" height="972" alt="Screenshot 2026-12-01 220931" src="https://github.com/user-attachments/assets/0d797d2e-c1d3-4a96-b5e6-f1d8d3a6b971" />
 
-# Node
-node_modules/
+<img width="1917" height="970" alt="Screenshot 2026-12-01 221217" src="https://github.com/user-attachments/assets/a5c596c6-6fdc-424f-b9c7-17d7a3e140f4" />
 
-# Build output
-dist/
-build/
-coverage/
+<img width="1917" height="967" alt="Screenshot 2026-12-01 221234" src="https://github.com/user-attachments/assets/23fd40e6-1fe5-45df-8979-b3ea015a9bda" />
 
-# Editors and operating system
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+PULLING AND PUSHING A FILE INTO THE MAIN BRANCH OR ANY OTHER BRANCH:
 
-# Logs and temporary files
-*.log
-_pr_guardian_*
-```
+<img width="1917" height="742" alt="Screenshot 2026-12-01 221349" src="https://github.com/user-attachments/assets/38f5370d-b058-4c1e-acd5-b5a9ea542ac0" />
 
-You may commit `package-lock.json` files; they are dependency lockfiles, not installed packages. Do not commit a real `.env` file. If you provide `.env.example`, include placeholder values only.
+<img width="1917" height="957" alt="Screenshot 2026-12-01 221403" src="https://github.com/user-attachments/assets/53746d5c-44d4-46df-aaaa-e8ad284a5ec4" />
 
-### Important security checklist before publishing
+<img width="1538" height="672" alt="Screenshot 2026-12-01 221440" src="https://github.com/user-attachments/assets/fd6994d0-1a80-4dd8-a12e-e3d9e6961cdb" />
 
-- Remove the real `.env` and database from the Git staging area.
-- Check the database for real user emails, password hashes, review source code, GitHub account details, or encrypted OAuth tokens before sharing it. Do not publish it.
-- Search the entire project for API keys, OAuth secrets, passwords, tokens, private keys, and personal data.
-- If a secret was ever committed, deleting the file in a later commit is not enough: rotate/revoke the secret and clean the Git history before making the repository public.
-- Keep GitHub OAuth client secrets and encryption keys on the backend only.
-- Treat reviewed source code and review results as potentially confidential.
-- Add a license only if you intend to grant others permission to use, modify, and distribute the project.
+<img width="1632" height="558" alt="Screenshot 2026-12-01 221558" src="https://github.com/user-attachments/assets/a98ca9a9-5a44-4d27-ac78-f3f7a99993a8" />
 
-## Current project notes
+<img width="1670" height="718" alt="Screenshot 2026-12-01 221629" src="https://github.com/user-attachments/assets/b55a92f7-5cab-45b2-8d5a-f53019c2f041" />
 
-- The backend's `requirements.txt` is empty in the supplied archive; fill it with verified dependencies before publishing setup instructions as ready-to-run.
-- The backend API title reports version `1.3.0`, while the frontend sidebar displays `v1.2.0`. Align these version labels before release.
-- The frontend points to a localhost API URL. This is suitable for local development but needs configuration for deployment.
-- The Dashboard's manual code editor is labelled for Python and its static AST checks are Python-specific. The repository review code also includes JavaScript/JSX ESLint analysis and language detection for a wider set of extensions. Do not assume every language listed by the detector has a dedicated static analyzer.
-- A code-quality score or automated review is an aid, not a guarantee that code is secure or defect-free. Have a human review important changes before merging or deploying.
+<img width="1915" height="966" alt="Screenshot 2026-12-01 221646" src="https://github.com/user-attachments/assets/8fa15b6b-092d-471b-acda-092d8a38cdda" />
 
-## License
+<img width="1635" height="732" alt="Screenshot 2026-12-01 221702" src="https://github.com/user-attachments/assets/40a1d549-ae83-4e07-a891-ea41ad52ce65" />
 
-No license is specified here. Add a `LICENSE` file after choosing the license you want to publish under.
+REVIEWING WHOLE REPOSITORY:
+
+<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/13ae442a-444b-4f26-b1cd-4abe798a8995" />
+
+<img width="1917" height="962" alt="image" src="https://github.com/user-attachments/assets/9263e09e-5e9a-4ec8-aa3e-196ad2c62ade" />
+
+<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/6b5e5d66-5d03-41b0-9ba2-6e76cfedb81a" />
